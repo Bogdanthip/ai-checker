@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Checker</title>
+<meta name="claude:search" content="AI Checker — трекер восстановления лимитов нейросетей. Браузеры — группы аккаунтов, внутри ChatGPT, Claude, Grok с красным и зелёным статусом, выбором локального времени на аналоговых часах и уведомлениями. Тёмный минималистичный интерфейс, похож на менеджер таймеров.">
+<style>
+:root{--bg:#171B21;--bg2:#1A1E25;--bar:#20252E;--card:#222832;--card2:#232A34;--line:#343C49;--tx:#EEF1F5;--mut:#8B96A5;--blue:#6D91D2;--blue2:#465B7C;--red:#E45B65;--redD:#493034;--redL:#C77B80;--grn:#35AE70;--grnD:#2B4038;--grnL:#78B695;--amb:#E4B55F;--sh:0 12px 28px rgba(0,0,0,.28);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:linear-gradient(#1A1E25,#15191F) fixed;color:var(--tx);font:15px/1.4 "Segoe UI",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 28px;background:var(--bar);border-bottom:1px solid #2a313c}
+.logo{width:38px;height:38px;border-radius:11px;background:#526FAD;display:grid;place-items:center}
+header h1{font-size:22px;margin:0 auto 0 0;font-weight:650}
+.tab{padding:11px 24px;border-radius:13px;background:#282F39;color:#AEB8C6;transition:.15s}
+.tab.on{background:#384353;color:#EAF0FA}.tab:hover{filter:brightness(1.15)}
+main{max-width:1180px;margin:0 auto;padding:28px 28px 64px}
+h2{font-size:24px;margin:0 0 14px;font-weight:650}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+.up{padding:8px 24px;margin-bottom:30px}
+.uprow{display:flex;align-items:center;gap:16px;padding:14px 0}.uprow+.uprow{border-top:1px solid var(--line)}
+.uprow b{font-size:17px}.uprow small,.sub{color:var(--mut);font-size:13px}
+.uprow .r{margin-left:auto;text-align:right}.cd{color:var(--amb);font-weight:650;font-size:20px;font-variant-numeric:tabular-nums}
+.empty{padding:26px 0;text-align:center;color:var(--mut)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.btn{padding:10px 18px;border-radius:11px;background:#303844;color:#C9D2DE;transition:.15s}.btn:hover{filter:brightness(1.2)}
+.btn.pri{background:var(--blue);color:#fff;font-weight:600}.btn.dng{background:#5a2f35;color:#ffc9cd}
+.bc{margin-bottom:14px;background:var(--card2);border:1px solid #37414F;border-radius:18px;overflow:hidden}
+.bh{display:flex;align-items:center;gap:16px;padding:18px 24px;cursor:pointer}
+.ico{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:22px;font-weight:600;color:#EDF3FF;flex:none}
+.bh .t{font-size:19px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chev{transition:.2s}.open .chev{transform:rotate(180deg)}
+.gear{width:32px;height:32px;border-radius:50%;background:#303946;display:grid;place-items:center}.gear:hover{background:#3b4656}
+.nets{display:none;margin:0 14px 14px;background:#20252D;border:1px solid var(--line);border-radius:16px;padding:0 24px}
+.open .nets{display:block}
+.net{display:grid;grid-template-columns:minmax(120px,1fr) 38px 38px 38px minmax(190px,1.2fr);gap:12px;align-items:center;padding:16px 0}
+.net+.net{border-top:1px solid var(--line)}.net b{font-size:17px;display:block}
+.sq{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;transition:.2s}
+.sq svg{width:20px;height:20px;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sq.x{background:var(--redD)}.sq.x svg{stroke:var(--redL)}.sq.x.on{background:var(--red)}.sq.x.on svg{stroke:#fff}
+.sq.c{background:var(--grnD)}.sq.c svg{stroke:var(--grnL)}.sq.c.on{background:var(--grn)}.sq.c.on svg{stroke:#fff}
+.sq:not(.on):hover{filter:brightness(1.35)}.sq.on{cursor:default}
+.bell{width:38px;height:38px;border-radius:9px;background:#2B323D;display:grid;place-items:center;color:#6f7b8b}
+.bell.on{background:#3b4f73;color:#cfe0ff}.bell svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st{font-weight:600}.st.g{color:var(--grn)}.st.a{color:var(--amb);font-variant-numeric:tabular-nums}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(8,10,14,.72);display:grid;place-items:center;padding:16px;overflow:auto}
+.dlg{background:#222832;border:1px solid #38414E;border-radius:24px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:26px}
+.set{max-width:560px}.pk{max-width:400px;text-align:center}
+.dlg h3{margin:0 0 16px;font-size:20px}
+label.f{display:block;color:var(--mut);font-size:13px;margin:14px 0 6px}
+input[type=text],select{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:#1b2028;color:var(--tx);font:inherit}
+.cols{display:flex;gap:10px;flex-wrap:wrap}.col{width:30px;height:30px;border-radius:50%;border:2px solid transparent}.col.on{border-color:#fff}
+.li{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}.li span{flex:1}
+.mini{padding:6px 10px;border-radius:8px;background:#303844;font-size:13px}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+.time{font-size:52px;font-weight:700;letter-spacing:1px;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.time span{cursor:pointer;padding:0 4px;border-radius:10px}.time span.on{color:var(--blue)}
+.seg{display:inline-flex;background:#2B323D;border-radius:19px;padding:3px;margin-bottom:10px}
+.seg button{padding:6px 20px;border-radius:15px;color:#ADB8C7;font-size:13px}.seg .on{background:var(--blue2);color:#fff}
+svg.clock{width:300px;height:300px;touch-action:none;cursor:pointer}
+.pm{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:6px;color:var(--mut);font-size:13px}
+.warn{background:#3a3220;border:1px solid #6b5a2a;color:#f0d9a0;border-radius:14px;padding:14px;margin-top:14px;text-align:left}
+.toast{position:fixed;right:20px;bottom:20px;z-index:30;display:grid;gap:8px}
+.tt{background:#2a3340;border:1px solid #3d4857;border-left:4px solid var(--grn);padding:12px 16px;border-radius:12px;box-shadow:var(--sh);animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.srow{display:flex;align-items:center;gap:14px;padding:16px 0}.srow+.srow{border-top:1px solid var(--line)}.srow>div{flex:1}.srow small{display:block;color:var(--mut)}
+.sw{width:46px;height:26px;border-radius:13px;background:#394250;position:relative;flex:none;transition:.2s}.sw.on{background:var(--grn)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.sw.on::after{left:23px}
+@media(max-width:760px){main,header{padding-left:14px;padding-right:14px}.net{grid-template-columns:1fr 38px 38px 38px;}.net .stc{grid-column:1/-1}.tab{padding:9px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EEF3FF" stroke-width="2.6" stroke-linecap="round"><path d="m4 20 6-15h3l7 15M7 14h10"/></svg></div>
+  <h1>AI Checker</h1>
+  <button class="tab on" id="t-b">Браузеры</button><button class="tab" id="t-s">Настройки</button>
+</header>
+<main id="app"></main>
+<div id="layer"></div><div class="toast" id="toast"></div>
+
+<script>
+const KEY='ai-checker-v1';
+const COLORS=['#40587A','#6A4F8F','#3F7A6B','#8A5A3C','#7A4050','#4D6F8F'];
+const ICONS={x:'<svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>',c:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg>'};
+const BELL='<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const hm=ts=>{const d=new Date(ts);return p2(d.getHours())+':'+p2(d.getMinutes())};
+function seed(){const pr=[{id:'chatgpt',name:'ChatGPT',vendor:'OpenAI',base:1},{id:'claude',name:'Claude',vendor:'Anthropic',base:1},{id:'grok',name:'Grok',vendor:'xAI',base:1}];
+ return{providers:pr,browsers:[{id:uid(),name:'Chrome — Основной',color:COLORS[0],open:true,nets:pr.map(p=>({id:uid(),prov:p.id,status:'ready',deadline:null,bell:false,notified:true}))}],page:'b'}}
+const T=window.__TAURI__,inv=T?T.core.invoke:null;let autoOn=false;
+let S;try{S=T?seed():(JSON.parse(localStorage.getItem(KEY))||seed())}catch(e){S=seed()}
+let memOnly=false;
+function save(){if(inv){inv('save_state',{state:JSON.stringify(S)}).catch(e=>toast('Не удалось сохранить: '+e));return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){memOnly=true}}
+const prov=id=>S.providers.find(p=>p.id===id)||{name:'?',vendor:''};
+
+/* ---- timer: absolute deadline compared with the system clock ---- */
+function tick(first){const now=Date.now();let ch=false;
+ if(inv){paintCd();return}
+ S.browsers.forEach(b=>b.nets.forEach(n=>{if(n.status==='blocked'&&n.deadline&&n.deadline<=now){n.status='ready';n.deadline=null;ch=true;
+   if(n.bell&&!n.notified){n.notified=true;notify(prov(n.prov).name,b.name,first)}}}));
+ if(ch){save();}
+ if(ch)render();else paintCd();}
+function notify(name,bname,late){const msg=name+' снова доступен ('+bname+')'+(late?' — пока приложение было закрыто':'');
+ toast(msg);try{if('Notification' in window&&Notification.permission==='granted')new Notification('AI Checker — Готово!',{body:msg})}catch(e){}}
+function toast(m){const t=document.createElement('div');t.className='tt';t.textContent=m;toast_.appendChild(t);setTimeout(()=>t.remove(),7000)}
+const cdTxt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return p2(Math.floor(s/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60)};
+function paintCd(){document.querySelectorAll('[data-dl]').forEach(e=>{e.textContent=(e.dataset.pre||'')+cdTxt(+e.dataset.dl-Date.now())})}
+
+/* ---- main render ---- */
+function render(){app.innerHTML=S.page==='b'?pageB():pageS();
+ t_b.classList.toggle('on',S.page==='b');t_s.classList.toggle('on',S.page==='s')}
+function pageB(){
+ const up=[];S.browsers.forEach(b=>b.nets.forEach(n=>{if(n.status==='blocked'&&n.bell&&n.deadline)up.push({b,n})}));
+ up.sort((a,c)=>a.n.deadline-c.n.deadline);
+ let h='<h2>Ближайшие восстановления</h2><div class="panel up">'+(up.length?up.slice(0,3).map(({b,n})=>`<div class="uprow"><div><b>${esc(prov(n.prov).name)}</b><br><small>${esc(b.name)}</small></div><div class="r"><div class="cd" data-dl="${n.deadline}">${cdTxt(n.deadline-Date.now())}</div><small>восстановится в ${hm(n.deadline)}</small></div></div>`).join(''):'<div class="empty">Нет ожидающих сетей с включённым колокольчиком.<br><small>Заблокируйте сеть и включите уведомления.</small></div>')+'</div>';
+ h+='<div class="bar"><h2 style="margin:0">Браузеры</h2><button class="btn pri" data-a="addB">+ Новый браузер</button></div>';
+ if(!S.browsers.length)h+='<div class="panel empty">Пока нет ни одного браузера. Создайте первый контейнер для аккаунтов.</div>';
+ S.browsers.forEach(b=>{h+=`<section class="bc ${b.open?'open':''}"><div class="bh" data-a="tgl" data-b="${b.id}"><div class="ico" style="background:${b.color}">${esc((b.name[0]||'?').toUpperCase())}</div><div class="t">${esc(b.name)}</div><span class="sub">${b.nets.length} ${plural(b.nets.length)}</span><svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#AAB5C4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><button class="gear" data-a="gear" data-b="${b.id}" aria-label="Настройки браузера"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#B8C3D2" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div>
+ <div class="nets">${b.nets.length?b.nets.map(n=>netRow(b,n)).join(''):'<div class="empty">В этом браузере нет нейросетей. Добавьте их через шестерёнку.</div>'}</div></section>`});
+ return h}
+const plural=n=>n%10===1&&n%100!==11?'нейросеть':(n%10>1&&n%10<5&&(n%100<10||n%100>20))?'нейросети':'нейросетей';
+function netRow(b,n){const p=prov(n.prov),bl=n.status==='blocked';
+ return `<div class="net"><div><b>${esc(p.name)}</b><span class="sub">${esc(p.vendor)}</span></div>
+ <button class="sq x ${bl?'on':''}" data-a="red" data-b="${b.id}" data-n="${n.id}" aria-label="Заблокировано" aria-pressed="${bl}">${ICONS.x}</button>
+ <button class="sq c ${bl?'':'on'}" data-a="green" data-b="${b.id}" data-n="${n.id}" aria-label="Готово" aria-pressed="${!bl}">${ICONS.c}</button>
+ <button class="bell ${n.bell?'on':''}" data-a="bell" data-b="${b.id}" data-n="${n.id}" aria-label="Уведомление Windows" aria-pressed="${n.bell}" title="Уведомление при восстановлении">${BELL}</button>
+ <div class="stc">${bl?`<span class="st a" data-dl="${n.deadline}" data-pre="Откроется через ">Откроется через ${cdTxt(n.deadline-Date.now())}</span><br><span class="sub">в ${hm(n.deadline)}</span>`:'<span class="st g">Готово!</span>'}</div></div>`}
+
+/* ---- settings page ---- */
+function pageS(){const perm='Notification' in window?Notification.permission:'unsupported';
+ const ptxt={granted:'Разрешены',denied:'Запрещены в браузере',default:'Не запрошены',unsupported:'Не поддерживаются'}[perm];
+ const desk=inv?`<div class="srow"><div><b>Запуск вместе с Windows</b><small>Программа стартует свёрнутой в трей.</small></div><button class="sw ${autoOn?'on':''}" data-a="auto" role="switch" aria-checked="${autoOn}" aria-label="Запуск вместе с Windows"></button></div>
+ <div class="srow"><div><b>Закрытие окна</b><small>Крестик сворачивает программу в трей, таймеры продолжают работать. Полностью закрыть: значок в трее → «Выход».</small></div></div>`
+ :`<div class="srow"><div><b>Системные уведомления</b><small>${ptxt}. Внутри страницы «Готово!» показывается всегда.</small></div>${perm==='default'?'<button class="btn pri" data-a="perm">Разрешить</button>':''}</div>`;
+ return `<h2>Настройки</h2><div class="panel" style="padding:8px 24px">${desk}
+ <div class="srow"><div><b>Резервная копия</b><small>Все браузеры, сети и таймеры одним JSON-файлом.</small></div><button class="btn" data-a="exp">Экспорт</button><button class="btn" data-a="imp">Восстановить</button></div>
+ <div class="srow"><div><b>Сбросить данные</b><small>Удалить всё и вернуть стартовый набор.</small></div><button class="btn dng" data-a="reset">Сбросить</button></div>
+ <div class="srow"><div><b>О программе</b><small>AI Checker 1.0 · ${inv?'приложение для Windows. Дедлайны хранятся как абсолютное время (UTC) и проверяются фоновым процессом, поэтому переживают сон и перезапуск.':'веб-версия. Трей, автозапуск и системные уведомления есть только в приложении для Windows.'}${memOnly?' Хранилище недоступно — данные только в памяти.':''}</small></div></div></div>
+ <input type="file" id="file" accept="application/json" hidden>`}
+
+/* ---- dialogs ---- */
+function openDlg(html){layer.innerHTML='<div class="ov">'+html+'</div>';}
+function closeDlg(){layer.innerHTML='';render()}
+function getB(id){return S.browsers.find(b=>b.id===id)}
+let cur={};
+function settingsDlg(bid){const b=getB(bid);cur.sb=bid;
+ const used=new Set(S.browsers.flatMap(x=>x.nets.map(n=>n.prov)));
+ openDlg(`<div class="dlg set" role="dialog" aria-modal="true"><h3>Настройки браузера</h3>
+ <label class="f">Название</label><input type="text" id="bn" value="${esc(b.name)}" maxlength="40">
+ <label class="f">Цвет иконки</label><div class="cols">${COLORS.map(c=>`<button class="col ${c===b.color?'on':''}" style="background:${c}" data-a="col" data-c="${c}" aria-label="Цвет"></button>`).join('')}</div>
+ <label class="f">Нейросети</label>${b.nets.length?b.nets.map((n,i)=>`<div class="li"><span>${esc(prov(n.prov).name)}</span><button class="mini" data-a="up" data-n="${n.id}" ${i?'':'disabled'}>↑</button><button class="mini" data-a="dn" data-n="${n.id}" ${i<b.nets.length-1?'':'disabled'}>↓</button><button class="mini" data-a="rmN" data-n="${n.id}">Убрать</button></div>`).join(''):'<div class="sub">Пусто</div>'}
+ <label class="f">Добавить из каталога</label><div class="row2"><select id="ps">${S.providers.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.vendor)}</option>`).join('')}</select><button class="btn" style="flex:none" data-a="addN">Добавить</button></div>
+ <label class="f">Или создать свою нейросеть</label><div class="row2"><input type="text" id="cn" placeholder="Название" maxlength="30"><input type="text" id="cv" placeholder="Компания" maxlength="30"><button class="btn" style="flex:none" data-a="newP">Создать</button></div>
+ ${S.providers.filter(p=>!p.base&&!used.has(p.id)).map(p=>`<div class="li"><span class="sub">Свой: ${esc(p.name)}</span><button class="mini" data-a="rmP" data-p="${p.id}">Удалить из каталога</button></div>`).join('')}
+ <div class="acts"><button class="btn dng" data-a="delB" style="margin-right:auto">Удалить браузер</button><button class="btn pri" data-a="saveB">Готово</button></div></div>`)}
+function keepName(){const e=document.getElementById('bn');if(e&&e.value.trim())getB(cur.sb).name=e.value.trim()}
+
+/* ---- analog time picker ---- */
+let pk;
+function pickDlg(bid,nid){const d=new Date(Date.now()+3600e3);pk={bid,nid,h:d.getHours(),m:Math.round(d.getMinutes()/5)*5%60,stage:'h',warn:null};if(d.getMinutes()>57)pk.h=(pk.h+1)%24;drawPk()}
+function pt(r,i,n){const a=i/n*2*Math.PI;return[150+r*Math.sin(a),150-r*Math.cos(a)]}
+function drawPk(){
+ let g='';
+ if(pk.stage==='h'){
+  for(let i=0;i<12;i++){const ho=i===0?12:i,hi=i===0?0:i+12;
+   const[ox,oy]=pt(112,i,12),[ix,iy]=pt(70,i,12);
+   g+=cl(ox,oy,15,ho,pk.h===ho,14)+cl(ix,iy,13,p2(hi),pk.h===hi,12)}
+  const hi=pk.h===0||pk.h>12,i=(pk.h%12),[hx,hy]=pt(hi?70:112,i,12);
+  g=`<line x1="150" y1="150" x2="${hx}" y2="${hy}" stroke="#6D91D2" stroke-width="2"/>`+g;
+ }else{
+  for(let i=0;i<12;i++){const[x,y]=pt(112,i,12);g+=cl(x,y,15,p2(i*5),pk.m===i*5,14)}
+  const[hx,hy]=pt(112,pk.m,60);
+  g=`<line x1="150" y1="150" x2="${hx}" y2="${hy}" stroke="#6D91D2" stroke-width="2"/>`+(pk.m%5?`<circle cx="${hx}" cy="${hy}" r="6" fill="#6D91D2"/>`:'')+g}
+ const dlg=`<div class="dlg pk" role="dialog" aria-modal="true"><div class="sub" style="font-size:16px">Когда будет готово?</div>
+ <div class="time"><span data-a="stg" data-s="h" class="${pk.stage==='h'?'on':''}">${p2(pk.h)}</span>:<span data-a="stg" data-s="m" class="${pk.stage==='m'?'on':''}">${p2(pk.m)}</span></div>
+ <div class="seg"><button data-a="stg" data-s="h" class="${pk.stage==='h'?'on':''}">Часы</button><button data-a="stg" data-s="m" class="${pk.stage==='m'?'on':''}">Минуты</button></div><br>
+ <svg class="clock" id="clock" viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="#252D38" stroke="#394553"/>${pk.stage==='h'?'<circle cx="150" cy="150" r="92" fill="#222832" stroke="#313B48"/>':''}<circle cx="150" cy="150" r="5" fill="#6D91D2"/>${g}</svg>
+ ${pk.stage==='m'?'<div class="pm"><button class="mini" data-a="mm" data-d="-1">−1 мин</button>точно<button class="mini" data-a="mm" data-d="1">+1 мин</button></div>':'<div class="pm">Внешнее кольцо 1–12, внутреннее 13–00</div>'}
+ ${pk.warn?`<div class="warn">Время ${p2(pk.h)}:${p2(pk.m)} сегодня уже прошло. Поставить на завтра, ${new Date(pk.warn).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}?<div class="acts" style="margin-top:10px"><button class="btn" data-a="nowarn">Изменить время</button><button class="btn pri" data-a="okTom">Перенести на завтра</button></div></div>`:''}
+ <div class="acts" style="justify-content:center"><button class="btn" data-a="close">Отмена</button><button class="btn pri" data-a="set">Поставить</button></div></div>`;
+ openDlg(dlg);bindClock()}
+function cl(x,y,r,t,on,fs){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${on?'#6D91D2':'transparent'}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${fs}" fill="${on?'#fff':(fs===12?'#818D9D':'#C5CFDC')}" style="pointer-events:none">${t}</text>`}
+function bindClock(){const el=document.getElementById('clock');let down=false;
+ const hit=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*300-150,y=(e.clientY-r.top)/r.height*300-150;
+  let a=Math.atan2(x,-y);if(a<0)a+=2*Math.PI;const dist=Math.hypot(x,y);
+  if(pk.stage==='h'){const i=Math.round(a/(Math.PI/6))%12;pk.h=dist>92?(i===0?12:i):(i===0?0:i+12)}
+  else pk.m=Math.round(a/(Math.PI/30))%60;};
+ el.addEventListener('pointerdown',e=>{down=true;el.setPointerCapture(e.pointerId);hit(e);drawPk()});
+ el.addEventListener('pointermove',e=>{if(down){hit(e);drawPk()}});
+ el.addEventListener('pointerup',()=>{if(down&&pk.stage==='h'){pk.stage='m';drawPk()}down=false})}
+function applyDeadline(ts){const b=getB(pk.bid),n=b.nets.find(x=>x.id===pk.nid);
+ n.status='blocked';n.deadline=ts;n.notified=false;save();closeDlg()}
+function targetTs(add){const d=new Date();d.setDate(d.getDate()+add);d.setHours(pk.h,pk.m,0,0);return d.getTime()}
+
+/* ---- events ---- */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;if(el.disabled)return;
+ const a=el.dataset.a,b=el.dataset.b&&getB(el.dataset.b),n=b&&el.dataset.n&&b.nets.find(x=>x.id===el.dataset.n);
+ if(a==='tgl'&&!e.target.closest('.gear')){b.open=!b.open;save();render()}
+ else if(a==='gear'){e.stopPropagation();settingsDlg(b.id)}
+ else if(a==='red'){if(n.status==='blocked')return;pickDlg(b.id,n.id)}
+ else if(a==='green'){if(n.status==='ready')return;n.status='ready';n.deadline=null;n.notified=true;save();render()}
+ else if(a==='bell'){n.bell=!n.bell;if(!inv&&n.bell&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(render);save();render()}
+ else if(a==='addB'){const nb={id:uid(),name:'Новый браузер',color:COLORS[S.browsers.length%COLORS.length],open:true,nets:[]};S.browsers.push(nb);save();settingsDlg(nb.id)}
+ else if(a==='col'){keepName();getB(cur.sb).color=el.dataset.c;save();settingsDlg(cur.sb)}
+ else if(a==='addN'){keepName();getB(cur.sb).nets.push({id:uid(),prov:ps.value,status:'ready',deadline:null,bell:false,notified:true});save();settingsDlg(cur.sb)}
+ else if(a==='newP'){const nm=cn.value.trim();if(!nm)return cn.focus();keepName();const id='u'+uid();S.providers.push({id,name:nm,vendor:cv.value.trim()||'Свой вариант'});getB(cur.sb).nets.push({id:uid(),prov:id,status:'ready',deadline:null,bell:false,notified:true});save();settingsDlg(cur.sb)}
+ else if(a==='rmN'){keepName();const bb=getB(cur.sb);bb.nets=bb.nets.filter(x=>x.id!==el.dataset.n);save();settingsDlg(cur.sb)}
+ else if(a==='rmP'){S.providers=S.providers.filter(p=>p.id!==el.dataset.p);save();keepName();settingsDlg(cur.sb)}
+ else if(a==='up'||a==='dn'){keepName();const bb=getB(cur.sb),i=bb.nets.findIndex(x=>x.id===el.dataset.n),j=a==='up'?i-1:i+1;[bb.nets[i],bb.nets[j]]=[bb.nets[j],bb.nets[i]];save();settingsDlg(cur.sb)}
+ else if(a==='saveB'){keepName();save();closeDlg()}
+ else if(a==='delB'){const bb=getB(cur.sb);keepName();openDlg(`<div class="dlg set" style="max-width:420px"><h3>Удалить «${esc(bb.name)}»?</h3><p class="sub">Вместе с браузером будут удалены его нейросети и все таймеры. Это нельзя отменить.</p><div class="acts"><button class="btn" data-a="back">Отмена</button><button class="btn dng" data-a="delOk">Удалить</button></div></div>`)}
+ else if(a==='back')settingsDlg(cur.sb);
+ else if(a==='delOk'){S.browsers=S.browsers.filter(x=>x.id!==cur.sb);save();closeDlg()}
+ else if(a==='close')closeDlg();
+ else if(a==='stg'){pk.stage=el.dataset.s;drawPk()}
+ else if(a==='mm'){pk.m=(pk.m+ +el.dataset.d+60)%60;drawPk()}
+ else if(a==='nowarn'){pk.warn=null;pk.stage='h';drawPk()}
+ else if(a==='okTom')applyDeadline(pk.warn);
+ else if(a==='set'){const t=targetTs(0);if(t>Date.now())applyDeadline(t);else{pk.warn=targetTs(1);drawPk()}}
+ else if(a==='auto'){autoOn=!autoOn;inv('set_autostart',{on:autoOn}).catch(()=>{autoOn=!autoOn;toast('Не удалось изменить автозапуск')}).finally(render)}
+ else if(a==='perm'){Notification.requestPermission().then(render)}
+ else if(a==='exp'){const u=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download='ai-checker-backup.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),500)}
+ else if(a==='imp'){document.getElementById('file').click()}
+ else if(a==='reset'){openDlg(`<div class="dlg set" style="max-width:420px"><h3>Сбросить все данные?</h3><p class="sub">Все браузеры и таймеры будут удалены.</p><div class="acts"><button class="btn" data-a="close">Отмена</button><button class="btn dng" data-a="rstOk">Сбросить</button></div></div>`)}
+ else if(a==='rstOk'){S=seed();S.page='s';save();closeDlg()}
+});
+document.addEventListener('change',e=>{if(e.target.id!=='file')return;const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.browsers)||!Array.isArray(d.providers))throw 0;S=d;S.page='s';save();render();toast('Копия восстановлена');tick(true)}catch(x){toast('Не удалось прочитать файл копии')}})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.firstChild)closeDlg()});
+t_b.onclick=()=>{S.page='b';save();render()};t_s.onclick=()=>{S.page='s';save();render()};
+window.addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue);render()}catch(x){}}});
+const toast_=document.getElementById('toast');
+async function boot(){
+ if(inv){try{const st=await inv('load_state');if(st)S=JSON.parse(st);else save();autoOn=await inv('get_autostart');
+  T.event.listen('state-changed',async()=>{const st=await inv('load_state');if(st){const pg=S.page;S=JSON.parse(st);S.page=pg;render()}})}catch(e){toast('Ошибка запуска: '+e)}}
+ render();tick(true);setInterval(()=>tick(false),1000)}
+boot();
+</script>
+</body>
+</html>

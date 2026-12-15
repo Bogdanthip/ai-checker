@@ -1,0 +1,26 @@
+[package]
+name = "ai-checker"
+version = "1.0.0"
+description = "AI Checker — трекер восстановления лимитов нейросетей"
+edition = "2021"
+
+[lib]
+name = "ai_checker_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-notification = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
