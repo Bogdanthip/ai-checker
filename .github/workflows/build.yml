@@ -6,16 +6,19 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: ai-checker
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - uses: dtolnay/rust-toolchain@stable
       - uses: swatinem/rust-cache@v2
-        with: { workspaces: "src-tauri -> target" }
+        with: { workspaces: "ai-checker/src-tauri -> target" }
       - run: npm install
       - run: npm run tauri build
       - uses: actions/upload-artifact@v4
         with:
           name: AI-Checker-Windows-Installer
-          path: src-tauri/target/release/bundle/nsis/*.exe
+          path: ai-checker/src-tauri/target/release/bundle/nsis/*.exe
