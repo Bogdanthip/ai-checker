@@ -40,6 +40,8 @@
 - **Работа в системном трее.** Закрытие окна скрывает приложение, не завершая его работу.
 - **Автозапуск.** Приложение может запускаться вместе с Windows.
 - **Резервное копирование.** Пользовательские данные можно экспортировать из настроек.
+- **Русский и English.** Язык выбирается в установщике и в настройках приложения (по умолчанию — English).
+- **Инструкция.** После установки в папке программы лежит `Instructions.txt` (EN/RU): горячая клавиша, трей, резервная копия.
 
 ### 🚀 Как это работает
 
@@ -71,7 +73,7 @@ npm run dev
 npm run tauri build
 ```
 
-Конфигурация Tauri настроена на создание Windows NSIS installer. Готовый установщик появляется в:
+Конфигурация Tauri настроена на создание Windows NSIS installer с выбором языка (English / Русский). Программа ставится в собственную папку вместе с `Instructions.txt`. Готовый установщик появляется в:
 
 ```text
 ai-checker/src-tauri/target/release/bundle/nsis/
@@ -115,6 +117,8 @@ When you work across multiple browser profiles and several AI services, it is ea
 - **System-tray support.** Closing the window hides the app instead of exiting it.
 - **Automatic startup.** Configure the app to start with Windows.
 - **Backups.** Export your user data from the settings.
+- **English and Russian.** Choose the language in the installer and in the app settings (English by default).
+- **Instructions.** The program folder contains `Instructions.txt` (EN/RU): hotkey, tray, backups.
 
 ### 🚀 How it works
 
@@ -146,7 +150,7 @@ Build the Windows installer:
 npm run tauri build
 ```
 
-Tauri is configured to create a Windows NSIS installer. The output is placed in:
+Tauri is configured to create a Windows NSIS installer with a language selector (English / Russian). The app is installed into its own folder together with `Instructions.txt`. The output is placed in:
 
 ```text
 ai-checker/src-tauri/target/release/bundle/nsis/
