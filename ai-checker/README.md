@@ -69,7 +69,7 @@ CI artifacts are temporary and expire after 30 days. They are not substitutes fo
 The application stores language preferences and other user state in:
 
 \`\`\`text
-%APPDATA%\\com.aichecker.app\\state.json
+%APPDATA%\com.aichecker.app\state.json
 \`\`\`
 
 Use **Settings → Export** to create a backup. Do not commit real user state files or personal browser data.
