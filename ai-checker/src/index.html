@@ -325,7 +325,7 @@ function netRow(b,n){const p=prov(n.prov),bl=n.status==='blocked';
 /* ---- settings page ---- */
 function pageS(){const perm='Notification' in window?Notification.permission:'unsupported';
  const ptxt={granted:tr('permGranted'),denied:tr('permDenied'),default:tr('permDefault'),unsupported:tr('permUnsupported')}[perm];
- const lng=`<div class="srow"><div><b>Language / Язык</b><small>${tr('langHint')}</small></div><div class="seg" style="margin:0"><button class="${LANG==='en'?'on':''}" data-a="lang" data-l="en" aria-pressed="${LANG==='en'}">English</button><button class="${LANG==='ru'?'on':''}" data-a="lang" data-l="ru" aria-pressed="${LANG==='ru'}">Русский</button></div></div>`;
+ const lng=`<div class="srow"><div><b>Language / Язык</b><small>${tr('langHint')}</small></div><div class="seg" style="margin:0;flex:none"><button class="${LANG==='en'?'on':''}" data-a="lang" data-l="en" aria-pressed="${LANG==='en'}">English</button><button class="${LANG==='ru'?'on':''}" data-a="lang" data-l="ru" aria-pressed="${LANG==='ru'}">Русский</button></div></div>`;
  const hk=inv?`<div class="srow"><div><b>${tr('hotkeyTitle')}</b><small>${rec?tr('hotkeyRec'):esc(S.hotkey||tr('hotkeyNone'))}${S.hotkey&&!S.hotkey.includes('+')?tr('hotkeySingle'):''}</small></div><button class="btn" data-a="rec">${tr('record')}</button><button class="btn" data-a="unrec">${tr('reset')}</button></div>`:'';
  const desk=inv?`<div class="srow"><div><b>${tr('autostart')}</b><small>${tr('autostartHint')}</small></div><button class="sw ${autoOn?'on':''}" data-a="auto" role="switch" aria-checked="${autoOn}" aria-label="${tr('autostart')}"></button></div>
  <div class="srow"><div><b>${tr('closeBehavior')}</b><small>${tr('closeHint')}</small></div></div>
