@@ -114,7 +114,7 @@ ai-checker/src-tauri/target/release/bundle/nsis/
 
 ---
 
-## 🇬🇧 English
+## EN English
 
 ### Stop keeping every AI reset time in your head
 
