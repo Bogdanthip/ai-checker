@@ -1,0 +1,30 @@
+name: "💡 Feature request"
+description: "Suggest an improvement or a new feature."
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Explain the problem first. The best feature requests describe what would become easier for the user.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+      description: What is inconvenient or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your proposed solution
+      description: Describe how you imagine the feature working.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Have you tried another way to solve this?
+    validations:
+      required: false
