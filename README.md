@@ -20,7 +20,14 @@
 
 ---
 
-## Development branches
+## Contents
+
+[🧭 Development branches](#development-branches) · [🇷🇺 RU Русский](#ru-русский) · [🌐 EN English](#en-english) · [⚖️ License](#license-and-source-availability)
+
+---
+
+<a id="development-branches"></a>
+## 🧭 Development branches
 
 | Branch | Purpose | Build |
 |---|---|---|
@@ -38,7 +45,8 @@ Actions artifacts are temporary CI downloads and are retained for 30 days. Offic
 
 ---
 
-## RU Русский
+<a id="ru-русский"></a>
+## 🇷🇺 RU Русский
 
 ### Следите за восстановлением лимитов в одном месте
 
@@ -48,7 +56,7 @@ Actions artifacts are temporary CI downloads and are retained for 30 days. Offic
 
 > **Важно:** AI Checker не входит в аккаунты нейросетей, не управляет браузерами и не определяет лимиты автоматически. Время восстановления пользователь указывает самостоятельно.
 
-### Возможности
+### ⚙️ Возможности
 
 - **Группы браузерных профилей.** Например, «Chrome — Работа», «Chrome — Личное» или «Firefox — Проекты».
 - **Несколько AI-сервисов в каждой группе.** Организуйте их так же, как в своих браузерах.
@@ -61,7 +69,7 @@ Actions artifacts are temporary CI downloads and are retained for 30 days. Offic
 - **Два языка интерфейса.** Русский и English; язык выбирается в установщике и настройках. По умолчанию используется English.
 - **Инструкция.** В папке программы находится \`Instructions.txt\` на русском и английском языках.
 
-### Как это работает
+### ↪️ Как это работает
 
 1. Создайте группу для нужного браузерного профиля.
 2. Добавьте в неё нейросети, которыми пользуетесь в этом профиле.
@@ -69,7 +77,7 @@ Actions artifacts are temporary CI downloads and are retained for 30 days. Offic
 4. Следите за обратным отсчётом и ближайшими восстановлениями на главном экране.
 5. При необходимости включите уведомление Windows.
 
-### Скачать
+### ⬇️ Скачать
 
 [**Скачать AI Checker v1.0.0 для Windows (.exe)**](https://github.com/Bogdanthip/ai-checker/releases/download/v1.0.0/AI.Checker_1.0.0_x64-setup.exe) · [Описание релиза](https://github.com/Bogdanthip/ai-checker/releases/tag/v1.0.0)
 
@@ -79,7 +87,7 @@ SHA-256:
 
 \`B20677BAC8EB7A6EEABE271696FF6D86F9FE7D362DA3250C235E4EAEBA569C0E\`
 
-### Сборка из исходников
+### 🛠️ Сборка из исходников
 
 Для локальной сборки на Windows понадобятся Node.js 20+, Rust stable toolchain и Visual Studio Build Tools с компонентом **Desktop development with C++**.
 
@@ -103,7 +111,7 @@ ai-checker/src-tauri/target/release/bundle/nsis/
 
 Подробности находятся в [руководстве по разработке](ai-checker/README.md).
 
-### Где хранятся данные
+### 💾 Где хранятся данные
 
 Пользовательские данные хранятся локально:
 
@@ -119,7 +127,8 @@ ai-checker/src-tauri/target/release/bundle/nsis/
 
 ---
 
-## EN English
+<a id="en-english"></a>
+## 🌐 EN English
 
 ### Keep your AI cooldowns organized
 
@@ -129,7 +138,7 @@ When you work across multiple browser profiles and AI services, it is easy to fo
 
 > **Important:** AI Checker does not sign in to AI accounts, control browsers, or detect usage limits automatically. Recovery times are entered manually by the user.
 
-### Features
+### ⚙️ Features
 
 - **Browser-profile groups.** Organize services into groups such as “Chrome — Work”, “Chrome — Personal”, or “Firefox — Projects”.
 - **Multiple AI services per group.** Organize services to match your browser profiles.
@@ -142,7 +151,7 @@ When you work across multiple browser profiles and AI services, it is easy to fo
 - **Two interface languages.** English and Russian; choose in the installer or app settings. English is selected by default.
 - **Instructions.** The application folder contains \`Instructions.txt\` in English and Russian.
 
-### How it works
+### ↪️ How it works
 
 1. Create a group for a browser profile.
 2. Add the AI services you use in that profile.
@@ -150,7 +159,7 @@ When you work across multiple browser profiles and AI services, it is easy to fo
 4. Follow the countdown and upcoming recoveries from the main window.
 5. Enable a Windows notification when you need a reminder.
 
-### Download
+### ⬇️ Download
 
 [**Download AI Checker v1.0.0 for Windows (.exe)**](https://github.com/Bogdanthip/ai-checker/releases/download/v1.0.0/AI.Checker_1.0.0_x64-setup.exe) · [Release notes](https://github.com/Bogdanthip/ai-checker/releases/tag/v1.0.0)
 
@@ -160,7 +169,7 @@ SHA-256:
 
 \`B20677BAC8EB7A6EEABE271696FF6D86F9FE7D362DA3250C235E4EAEBA569C0E\`
 
-### Build from source
+### 🛠️ Build from source
 
 To build locally on Windows, install Node.js 20+, the Rust stable toolchain, and Visual Studio Build Tools with **Desktop development with C++** selected.
 
@@ -184,7 +193,7 @@ ai-checker/src-tauri/target/release/bundle/nsis/
 
 See the [development guide](ai-checker/README.md) for additional details.
 
-### Data storage
+### 💾 Data storage
 
 Application state is stored locally at:
 
@@ -200,7 +209,8 @@ Found a bug? Open a [Bug report](https://github.com/Bogdanthip/ai-checker/issues
 
 ---
 
-## License and source availability
+<a id="license-and-source-availability"></a>
+## ⚖️ License and source availability
 
 AI Checker is proprietary software. This repository is public so the project and its source code can be viewed, but it is **not open source**. No general permission to reuse, modify, or redistribute the software is granted. See [NOTICE.md](NOTICE.md).
 
