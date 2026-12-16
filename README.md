@@ -8,107 +8,112 @@
 
 **Track AI service cooldowns across browser profiles — without keeping reset times in your head.**
 
-[🇷🇺 Русский](#-русский) · [🇬🇧 English](#-english) · [Download](https://github.com/Bogdanthip/ai-checker/releases) · [Report a bug](https://github.com/Bogdanthip/ai-checker/issues/new?template=bug_report.yml) · [Suggest an idea](https://github.com/Bogdanthip/ai-checker/issues/new?template=feature_request.yml)
+[RU Русский](#ru-русский) · [EN English](#en-english) · [Download v1.0.0](https://github.com/Bogdanthip/ai-checker/releases/download/v1.0.0/AI.Checker_1.0.0_x64-setup.exe) · [Releases](https://github.com/Bogdanthip/ai-checker/releases) · [Report a bug](https://github.com/Bogdanthip/ai-checker/issues/new?template=bug_report.yml)
 
-[![Stable build](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml?query=branch%3Amain) [![Test build](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml/badge.svg?branch=dev)](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml?query=branch%3Adev)
-![Platform](https://img.shields.io/badge/platform-Windows-2675E8?logo=windows&logoColor=white)
-![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=black)
+[![Main build](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml?query=branch%3Amain) [![Dev build](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml/badge.svg?branch=dev)](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml?query=branch%3Adev)
+![Platform](https://img.shields.io/badge/platform-Windows-64748B?logo=windows&logoColor=white)
+![Tauri](https://img.shields.io/badge/Tauri-2-64748B?logo=tauri&logoColor=white)
 ![Version](https://img.shields.io/badge/version-1.0.0-64748B)
-![License](https://img.shields.io/badge/license-proprietary-red)
+![License](https://img.shields.io/badge/license-proprietary-64748B)
 
 </div>
 
 ---
 
-## 🧭 Development branches / Ветки разработки
+## Development branches
 
 | Branch | Purpose | Build |
 |---|---|---|
-| `main` | Stable, verified application code | Stable installer artifact |
-| `dev` | Testing and integrating upcoming changes | Test installer artifact |
+| \`main\` | Stable application code | Stable installer artifact |
+| \`dev\` | Testing and integrating upcoming changes | Test installer artifact |
 
-Relevant code changes pushed to either branch trigger a Windows installer build. You can also start one manually from **Actions → Windows installer → Run workflow**, then choose the branch.
+Changes to application files in either branch trigger a Windows installer build. A build can also be started manually from **Actions → Windows installer → Run workflow**.
 
 Artifacts are named by branch:
-- `AI-Checker-Windows-Installer-main` — stable build.
-- `AI-Checker-Windows-Installer-dev` — test build.
 
-Actions artifacts are temporary downloads, not official releases. Publish tested versions separately through **[GitHub Releases](https://github.com/Bogdanthip/ai-checker/releases)**.
+- \`AI-Checker-Windows-Installer-main\` — build from \`main\`.
+- \`AI-Checker-Windows-Installer-dev\` — build from \`dev\`.
+
+Actions artifacts are temporary CI downloads and are retained for 30 days. Official, versioned installers are published separately through [GitHub Releases](https://github.com/Bogdanthip/ai-checker/releases).
 
 ---
 
-## 🇷🇺 Русский
+## RU Русский
 
-### Не запоминайте время восстановления каждой нейросети
+### Следите за восстановлением лимитов в одном месте
 
-Если вы работаете с несколькими браузерными профилями и десятками AI-сервисов, легко забыть, где закончился лимит и когда можно вернуться к работе.
+Если вы работаете с несколькими браузерными профилями и AI-сервисами, легко забыть, где закончился лимит и когда можно вернуться к работе.
 
-**AI Checker собирает эти отметки в одном месте.** Создайте группу для браузерного профиля, добавьте используемые нейросети и, когда лимит закончится, укажите ожидаемое время восстановления. Программа покажет обратный отсчёт и поможет не забыть вернуться к сервису.
+**AI Checker собирает эти отметки в одном месте.** Создайте группу для браузерного профиля, добавьте используемые нейросети и укажите ожидаемое время восстановления, когда лимит закончится. Приложение покажет обратный отсчёт и напомнит, когда можно вернуться к сервису.
 
 > **Важно:** AI Checker не входит в аккаунты нейросетей, не управляет браузерами и не определяет лимиты автоматически. Время восстановления пользователь указывает самостоятельно.
 
-### ✨ Возможности
+### Возможности
 
 - **Группы браузерных профилей.** Например, «Chrome — Работа», «Chrome — Личное» или «Firefox — Проекты».
-- **Несколько нейросетей в каждой группе.** Разделяйте сервисы так, как они организованы у вас в браузерах.
-- **Два понятных статуса.** Видно, что уже доступно, а что ожидает восстановления.
-- **Обратный отсчёт.** Для закрытого сервиса отображается время до заданного момента восстановления.
-- **Уведомления Windows.** Включайте напоминание для нужной нейросети.
-- **Работа в системном трее.** Закрытие окна скрывает приложение, не завершая его работу.
+- **Несколько AI-сервисов в каждой группе.** Организуйте их так же, как в своих браузерах.
+- **Статусы доступности.** Сразу видно, какие сервисы готовы к работе, а какие ожидают восстановления.
+- **Обратный отсчёт.** Показывает время до указанного вами момента восстановления.
+- **Уведомления Windows.** Включайте напоминания для выбранных сервисов.
+- **Системный трей.** Закрытие окна скрывает приложение, не завершая таймеры.
 - **Автозапуск.** Приложение может запускаться вместе с Windows.
-- **Резервное копирование.** Пользовательские данные можно экспортировать из настроек.
-- **Русский и English.** Язык выбирается в установщике и в настройках приложения (по умолчанию — English).
-- **Инструкция.** После установки в папке программы лежит `Instructions.txt` (EN/RU): горячая клавиша, трей, резервная копия.
+- **Резервное копирование.** Экспортируйте и восстанавливайте пользовательские данные из настроек.
+- **Два языка интерфейса.** Русский и English; язык выбирается в установщике и настройках. По умолчанию используется English.
+- **Инструкция.** В папке программы находится \`Instructions.txt\` на русском и английском языках.
 
-### 🚀 Как это работает
+### Как это работает
 
 1. Создайте группу для нужного браузерного профиля.
 2. Добавьте в неё нейросети, которыми пользуетесь в этом профиле.
-3. Когда лимит закончится, отметьте сервис как закрытый и укажите время восстановления.
-4. Следите за обратным отсчётом и ближайшими открытиями на главном экране.
+3. Когда лимит закончится, отметьте сервис как ожидающий и укажите время восстановления.
+4. Следите за обратным отсчётом и ближайшими восстановлениями на главном экране.
 5. При необходимости включите уведомление Windows.
 
-### ⬇️ Скачать
+### Скачать
 
-Готовые установщики будут публиковаться в разделе **[GitHub Releases](https://github.com/Bogdanthip/ai-checker/releases)**.
+[**Скачать AI Checker v1.0.0 для Windows (.exe)**](https://github.com/Bogdanthip/ai-checker/releases/download/v1.0.0/AI.Checker_1.0.0_x64-setup.exe) · [Описание релиза](https://github.com/Bogdanthip/ai-checker/releases/tag/v1.0.0)
 
-**На момент подготовки этой страницы опубликованного релиза с установщиком ещё нет.** Последние сборки можно проверить во вкладке [Actions](https://github.com/Bogdanthip/ai-checker/actions): после успешного запуска workflow скачайте артефакт `AI-Checker-Windows-Installer` внизу страницы запуска. Артефакт сборки — временная загрузка CI, а не постоянный релиз.
+Имя файла: \`AI.Checker_1.0.0_x64-setup.exe\`
 
-### 🧰 Сборка из исходников
+SHA-256:
 
-Для локальной сборки на Windows понадобятся Node.js 20+, Rust toolchain и Visual Studio Build Tools с компонентом **Desktop development with C++**.
+\`B20677BAC8EB7A6EEABE271696FF6D86F9FE7D362DA3250C235E4EAEBA569C0E\`
 
-```powershell
+### Сборка из исходников
+
+Для локальной сборки на Windows понадобятся Node.js 20+, Rust stable toolchain и Visual Studio Build Tools с компонентом **Desktop development with C++**.
+
+\`\`\`powershell
 cd ai-checker
-npm install
+npm ci
 npm run dev
-```
+\`\`\`
 
 Чтобы собрать установщик:
 
-```powershell
+\`\`\`powershell
 npm run tauri build
-```
+\`\`\`
 
-Конфигурация Tauri настроена на создание Windows NSIS installer с выбором языка (English / Русский). Программа ставится в собственную папку вместе с `Instructions.txt`. Готовый установщик появляется в:
+Tauri создаёт Windows NSIS installer с выбором языка (English / Русский). Приложение устанавливается в отдельную папку вместе с \`Instructions.txt\`. Готовый установщик появляется в:
 
-```text
+\`\`\`text
 ai-checker/src-tauri/target/release/bundle/nsis/
-```
+\`\`\`
 
-Подробная инструкция также находится в [`ai-checker/README.md`](ai-checker/README.md).
+Подробности находятся в [руководстве по разработке](ai-checker/README.md).
 
-### 💾 Где хранятся данные
+### Где хранятся данные
 
-Пользовательское состояние хранится локально в файле:
+Пользовательские данные хранятся локально:
 
-```text
-%APPDATA%\com.aichecker.app\state.json
-```
+\`\`\`text
+%APPDATA%\\com.aichecker.app\\state.json
+\`\`\`
 
-Резервную копию можно создать через **Настройки → Экспорт**. Не публикуйте этот файл: в нём находятся ваши пользовательские группы и настройки.
+Резервную копию можно создать через **Настройки → Экспорт**. Не публикуйте этот файл: в нём находятся ваши группы и настройки.
 
-### 💬 Обратная связь
+### Обратная связь
 
 Нашли ошибку — создайте [Bug report](https://github.com/Bogdanthip/ai-checker/issues/new?template=bug_report.yml). Есть идея — отправьте [Feature request](https://github.com/Bogdanthip/ai-checker/issues/new?template=feature_request.yml). Для общих вопросов используйте [Discussions](https://github.com/Bogdanthip/ai-checker/discussions).
 
@@ -116,85 +121,90 @@ ai-checker/src-tauri/target/release/bundle/nsis/
 
 ## EN English
 
-### Stop keeping every AI reset time in your head
+### Keep your AI cooldowns organized
 
-When you work across multiple browser profiles and several AI services, it is easy to forget which service has reached its limit and when you can return to it.
+When you work across multiple browser profiles and AI services, it is easy to forget which service has reached its limit and when you can return to it.
 
-**AI Checker keeps those cooldown notes in one place.** Create a group for a browser profile, add the AI services you use there, and enter the expected recovery time when a limit is reached. The app shows the countdown and helps you remember when to come back.
+**AI Checker keeps those cooldown notes in one place.** Create a group for a browser profile, add the AI services you use there, and enter the expected recovery time when a limit is reached. The app displays a countdown and helps you remember when to come back.
 
 > **Important:** AI Checker does not sign in to AI accounts, control browsers, or detect usage limits automatically. Recovery times are entered manually by the user.
 
-### ✨ Features
+### Features
 
 - **Browser-profile groups.** Organize services into groups such as “Chrome — Work”, “Chrome — Personal”, or “Firefox — Projects”.
 - **Multiple AI services per group.** Organize services to match your browser profiles.
-- **Two clear statuses.** See what is available and what is waiting for recovery.
+- **Availability statuses.** See which services are ready and which are waiting for recovery.
 - **Countdown timers.** Track the time remaining until the recovery time you entered.
 - **Windows notifications.** Enable reminders for selected services.
 - **System-tray support.** Closing the window hides the app instead of exiting it.
 - **Automatic startup.** Configure the app to start with Windows.
-- **Backups.** Export your user data from the settings.
-- **English and Russian.** Choose the language in the installer and in the app settings (English by default).
-- **Instructions.** The program folder contains `Instructions.txt` (EN/RU): hotkey, tray, backups.
+- **Backups.** Export and restore your user data from the settings.
+- **Two interface languages.** English and Russian; choose in the installer or app settings. English is selected by default.
+- **Instructions.** The application folder contains \`Instructions.txt\` in English and Russian.
 
-### 🚀 How it works
+### How it works
 
 1. Create a group for a browser profile.
 2. Add the AI services you use in that profile.
-3. When a service limit is reached, mark it as unavailable and enter its expected recovery time.
+3. When a service limit is reached, mark it as waiting and enter its expected recovery time.
 4. Follow the countdown and upcoming recoveries from the main window.
 5. Enable a Windows notification when you need a reminder.
 
-### ⬇️ Download
+### Download
 
-Published installers will be available from **[GitHub Releases](https://github.com/Bogdanthip/ai-checker/releases)**.
+[**Download AI Checker v1.0.0 for Windows (.exe)**](https://github.com/Bogdanthip/ai-checker/releases/download/v1.0.0/AI.Checker_1.0.0_x64-setup.exe) · [Release notes](https://github.com/Bogdanthip/ai-checker/releases/tag/v1.0.0)
 
-**There is no published installer release yet.** You can check the [Actions](https://github.com/Bogdanthip/ai-checker/actions) page for the latest successful build. Open a completed workflow run and download the `AI-Checker-Windows-Installer` artifact. CI artifacts are temporary build outputs, not permanent releases.
+File name: \`AI.Checker_1.0.0_x64-setup.exe\`
 
-### 🧰 Build from source
+SHA-256:
 
-To build locally on Windows, install Node.js 20+, the Rust toolchain, and Visual Studio Build Tools with **Desktop development with C++** selected.
+\`B20677BAC8EB7A6EEABE271696FF6D86F9FE7D362DA3250C235E4EAEBA569C0E\`
 
-```powershell
+### Build from source
+
+To build locally on Windows, install Node.js 20+, the Rust stable toolchain, and Visual Studio Build Tools with **Desktop development with C++** selected.
+
+\`\`\`powershell
 cd ai-checker
-npm install
+npm ci
 npm run dev
-```
+\`\`\`
 
 Build the Windows installer:
 
-```powershell
+\`\`\`powershell
 npm run tauri build
-```
+\`\`\`
 
-Tauri is configured to create a Windows NSIS installer with a language selector (English / Russian). The app is installed into its own folder together with `Instructions.txt`. The output is placed in:
+Tauri creates a Windows NSIS installer with a language selector (English / Russian). The app is installed into its own folder together with \`Instructions.txt\`. The output is placed in:
 
-```text
+\`\`\`text
 ai-checker/src-tauri/target/release/bundle/nsis/
-```
+\`\`\`
 
-See [`ai-checker/README.md`](ai-checker/README.md) for additional build notes.
+See the [development guide](ai-checker/README.md) for additional details.
 
-### 💾 Data storage
+### Data storage
 
 Application state is stored locally at:
 
-```text
-%APPDATA%\com.aichecker.app\state.json
-```
+\`\`\`text
+%APPDATA%\\com.aichecker.app\\state.json
+\`\`\`
 
 You can export a backup from **Settings → Export**. Do not publish this file: it contains your personal groups and preferences.
 
-### 💬 Feedback
+### Feedback
 
 Found a bug? Open a [Bug report](https://github.com/Bogdanthip/ai-checker/issues/new?template=bug_report.yml). Have an idea? Submit a [Feature request](https://github.com/Bogdanthip/ai-checker/issues/new?template=feature_request.yml). For general questions, use [Discussions](https://github.com/Bogdanthip/ai-checker/discussions).
 
+---
 
-## 🔒 License and source availability
+## License and source availability
 
-AI Checker is proprietary software. This repository is public so the project can be presented and its source can be inspected, but it is **not open source** and no general license to reuse, modify, or redistribute the software is granted. See [NOTICE.md](NOTICE.md).
+AI Checker is proprietary software. This repository is public so the project and its source code can be viewed, but it is **not open source**. No general permission to reuse, modify, or redistribute the software is granted. See [NOTICE.md](NOTICE.md).
 
-**Note:** GitHub's terms allow users to view and fork public repositories through GitHub. A proprietary notice does not make a public repository private. If the source must not be accessible to the public, the repository must be made private and public installers distributed separately.
+GitHub allows users to view and fork public repositories under its terms. A proprietary notice does not make a public repository private. If the source must not be publicly accessible, the repository must be made private and installers distributed separately.
 
 ---
 
