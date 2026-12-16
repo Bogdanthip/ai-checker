@@ -18,6 +18,31 @@
 
 </div>
 
+
+---
+
+## 📸 App preview / Скриншот приложения
+
+<p align="center">
+  <img src="docs/screenshots/01-dashboard.webp" width="100%" alt="AI Checker main dashboard" />
+</p>
+<p align="center"><strong>AI Checker — main dashboard</strong></p>
+
+## 🧭 Development branches / Ветки разработки
+
+| Branch | Purpose | Build |
+|---|---|---|
+| `main` | Stable, verified application code | Stable installer artifact |
+| `dev` | Testing and integrating upcoming changes | Test installer artifact |
+
+Relevant code changes pushed to either branch trigger a Windows installer build. You can also start one manually from **Actions → Windows installer → Run workflow**, then choose the branch.
+
+Artifacts are named by branch:
+- `AI-Checker-Windows-Installer-main` — stable build.
+- `AI-Checker-Windows-Installer-dev` — test build.
+
+Actions artifacts are temporary downloads, not official releases. Publish tested versions separately through **[GitHub Releases](https://github.com/Bogdanthip/ai-checker/releases)**.
+
 ---
 
 ## 🇷🇺 Русский
