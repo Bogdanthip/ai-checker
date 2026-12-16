@@ -168,6 +168,13 @@ You can export a backup from **Settings → Export**. Do not publish this file: 
 
 Found a bug? Open a [Bug report](https://github.com/Bogdanthip/ai-checker/issues/new?template=bug_report.yml). Have an idea? Submit a [Feature request](https://github.com/Bogdanthip/ai-checker/issues/new?template=feature_request.yml). For general questions, use [Discussions](https://github.com/Bogdanthip/ai-checker/discussions).
 
+
+## 🔒 License and source availability
+
+AI Checker is proprietary software. This repository is public so the project can be presented and its source can be inspected, but it is **not open source** and no general license to reuse, modify, or redistribute the software is granted. See [NOTICE.md](NOTICE.md).
+
+**Note:** GitHub's terms allow users to view and fork public repositories through GitHub. A proprietary notice does not make a public repository private. If the source must not be accessible to the public, the repository must be made private and public installers distributed separately.
+
 ---
 
 <div align="center">
