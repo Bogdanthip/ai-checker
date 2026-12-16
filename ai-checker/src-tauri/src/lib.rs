@@ -11,6 +11,7 @@ use tauri::{
     AppHandle, Emitter, Manager, State, WindowEvent,
 };
 use tauri_plugin_autostart::{MacosLauncher, ManagerExt};
+use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 use tauri_plugin_notification::NotificationExt;
 
 /// Единственный источник истины — state.json в папке данных приложения.
@@ -64,6 +65,17 @@ fn set_autostart(app: AppHandle, on: bool) -> Result<(), String> {
     let m = app.autolaunch();
     let r = if on { m.enable() } else { m.disable() };
     r.map_err(|e| e.to_string())
+}
+
+/// Глобальная горячая клавиша. Пустая строка снимает назначение.
+#[tauri::command]
+fn set_hotkey(app: AppHandle, keys: String) -> Result<(), String> {
+    let g = app.global_shortcut();
+    g.unregister_all().map_err(|e| e.to_string())?;
+    if !keys.is_empty() {
+        g.register(keys.as_str()).map_err(|e| e.to_string())?;
+    }
+    Ok(())
 }
 
 /// Раз в секунду сравнивает сохранённые дедлайны (UTC, мс) с системным временем.
@@ -136,11 +148,22 @@ pub fn run() {
             MacosLauncher::LaunchAgent,
             Some(vec!["--hidden"]),
         ))
+        .plugin(
+            tauri_plugin_global_shortcut::Builder::new()
+                .with_handler(|app, _shortcut, event| {
+                    if event.state() == ShortcutState::Pressed {
+                        show_main(app);
+                        let _ = app.emit("quick", ());
+                    }
+                })
+                .build(),
+        )
         .invoke_handler(tauri::generate_handler![
             load_state,
             save_state,
             get_autostart,
-            set_autostart
+            set_autostart,
+            set_hotkey
         ])
         // Крестик скрывает окно в трей, процесс продолжает работать.
         .on_window_event(|window, event| {
