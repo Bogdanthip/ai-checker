@@ -18,41 +18,7 @@
 
 </div>
 
-
 ---
-
-## 📸 App preview / Скриншот приложения
-
-<p align="center">
-  <img src="docs/screenshots/01-dashboard.webp" width="100%" alt="AI Checker main dashboard" />
-</p>
-<p align="center"><strong>AI Checker — main dashboard</strong></p>
-
-<p align="center"><strong>AI Checker — main dashboard</strong></p>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/02-browser-profile-settings.webp" width="100%" alt="Browser profile settings" />
-      <p align="center"><strong>Browser profile settings</strong></p>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/05-ai-services-settings.webp" width="100%" alt="AI services in a browser profile" />
-      <p align="center"><strong>AI services</strong></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/03-recovery-time-setup.webp" width="100%" alt="Set a service recovery time" />
-      <p align="center"><strong>Recovery time setup</strong></p>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/screenshots/04-time-picker.webp" width="100%" alt="Visual time picker" />
-      <p align="center"><strong>Time picker</strong></p>
-    </td>
-  </tr>
-</table>
-
 
 ## 🧭 Development branches / Ветки разработки
 
