@@ -1,0 +1,27 @@
+# Node / frontend
+node_modules/
+dist/
+.vite/
+
+# Tauri / Rust build output
+**/target/
+
+# Local environment and diagnostics
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.local
+
+# User data and backups - never commit these
+state.json
+*.backup
+*.bak
+backups/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
