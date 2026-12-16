@@ -16,7 +16,7 @@
 
 Download the Windows installer attached to this release:
 
-- `AI-Checker_X.Y.Z_x64-setup.exe`
+- `AI Checker_X.Y.Z_x64-setup.exe`
 
 ## 🖥️ Requirements
 
