@@ -10,7 +10,7 @@
 
 [🇷🇺 Русский](#-русский) · [🇬🇧 English](#-english) · [Download](https://github.com/Bogdanthip/ai-checker/releases) · [Report a bug](https://github.com/Bogdanthip/ai-checker/issues/new?template=bug_report.yml) · [Suggest an idea](https://github.com/Bogdanthip/ai-checker/issues/new?template=feature_request.yml)
 
-[![Windows build](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml)
+[![Stable build](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml?query=branch%3Amain) [![Test build](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml/badge.svg?branch=dev)](https://github.com/Bogdanthip/ai-checker/actions/workflows/build.yml?query=branch%3Adev)
 ![Platform](https://img.shields.io/badge/platform-Windows-2675E8?logo=windows&logoColor=white)
 ![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=black)
 ![Version](https://img.shields.io/badge/version-1.0.0-64748B)
@@ -27,6 +27,32 @@
   <img src="docs/screenshots/01-dashboard.webp" width="100%" alt="AI Checker main dashboard" />
 </p>
 <p align="center"><strong>AI Checker — main dashboard</strong></p>
+
+<p align="center"><strong>AI Checker — main dashboard</strong></p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/02-browser-profile-settings.webp" width="100%" alt="Browser profile settings" />
+      <p align="center"><strong>Browser profile settings</strong></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/05-ai-services-settings.webp" width="100%" alt="AI services in a browser profile" />
+      <p align="center"><strong>AI services</strong></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/03-recovery-time-setup.webp" width="100%" alt="Set a service recovery time" />
+      <p align="center"><strong>Recovery time setup</strong></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/04-time-picker.webp" width="100%" alt="Visual time picker" />
+      <p align="center"><strong>Time picker</strong></p>
+    </td>
+  </tr>
+</table>
+
 
 ## 🧭 Development branches / Ветки разработки
 
