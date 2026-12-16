@@ -108,7 +108,7 @@ ai-checker/src-tauri/target/release/bundle/nsis/
 Пользовательские данные хранятся локально:
 
 \`\`\`text
-%APPDATA%\\com.aichecker.app\\state.json
+%APPDATA%\com.aichecker.app\state.json
 \`\`\`
 
 Резервную копию можно создать через **Настройки → Экспорт**. Не публикуйте этот файл: в нём находятся ваши группы и настройки.
@@ -189,7 +189,7 @@ See the [development guide](ai-checker/README.md) for additional details.
 Application state is stored locally at:
 
 \`\`\`text
-%APPDATA%\\com.aichecker.app\\state.json
+%APPDATA%\com.aichecker.app\state.json
 \`\`\`
 
 You can export a backup from **Settings → Export**. Do not publish this file: it contains your personal groups and preferences.
