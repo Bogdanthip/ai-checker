@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 General questions and discussion"
+    url: https://github.com/Bogdanthip/ai-checker/discussions
+    about: Ask questions or discuss AI Checker without opening a bug report.
