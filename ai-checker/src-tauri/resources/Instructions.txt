@@ -1,0 +1,156 @@
+﻿AI CHECKER — INSTRUCTIONS / ИНСТРУКЦИЯ
+======================================================================
+English first, Русский ниже (starts at the line "РУССКИЙ").
+
+
+ENGLISH
+======================================================================
+
+WHAT IT IS
+AI Checker helps you remember when the limit of an AI service becomes
+available again. It does NOT sign in to your accounts, does NOT control
+browsers and does NOT detect limits by itself. You enter the recovery
+time yourself; the app counts down and notifies you.
+
+QUICK START
+1. Press "+ New browser". A "browser" is just a named group, for
+   example "Chrome - Work". Use the gear icon to rename it, pick an icon
+   color and add AI services (ChatGPT, Claude, Grok or your own).
+2. When a service hits its limit, press the red X next to it.
+3. Pick the time when it will be available again on the clock:
+   hours first, then minutes. The clock starts at your current time.
+   Outer ring = 1-12, inner ring = 13-00. In the minutes step you can
+   fine-tune with -1 / +1 min. Press "Set".
+   If the chosen time has already passed today, the app asks whether to
+   move it to tomorrow.
+4. Press the green check to cancel a timer at any moment.
+5. The bell turns on a Windows notification for that service.
+
+QUICK-MARK WINDOW AND SHORTCUT (HOTKEY)
+The "Mark a limit" button opens a fast window: choose the browser group
+and the AI service, press +2 h / +5 h or set the time with the + / -
+buttons or the clock button, add an optional note and press Save.
+
+To open this window from anywhere in Windows, assign a hotkey:
+  Settings -> "Quick-mark hotkey" -> Record -> press your combination
+  (up to three keys, for example Ctrl+Alt+L). Esc cancels recording.
+  "Reset" removes the hotkey.
+Tip: use at least one modifier (Ctrl / Alt / Shift). A single key would
+stop working in all other programs. If the combination is already used
+by another program, the app tells you.
+
+OTHER FEATURES
+- Star: favorite groups go to the top and are counted in "Overview".
+- Hide: hides a group from the list (restore it under "Hidden groups").
+- "Upcoming recoveries" shows the next three timers that have the bell on.
+- Ctrl+Z undoes the last action on the main screen.
+- Theme: Settings -> Theme (colors of background, top bar, cards,
+  buttons and accent; you can also create custom colors).
+- Language: Settings -> Language / Язык (English or Russian). It changes
+  the interface, the tray menu and notifications. Names of browsers and
+  AI services stay as you typed them.
+
+TRAY AND BACKGROUND WORK
+- The X button of the window only hides it to the system tray (near the
+  clock). Timers keep running and notifications still arrive.
+- Left-click the tray icon to open the window. Right-click for the menu:
+  "Open AI Checker" / "Quit".
+- Only "Quit" closes the program completely. While it is closed there
+  are no notifications. When you start it again, timers that finished in
+  the meantime become "Ready" and you get one notification for each.
+- Settings -> "Start with Windows" launches the app minimized to the tray.
+
+BACKUP AND DATA
+- Settings -> Backup -> Export saves ai-checker-backup.json (Windows
+  usually puts it in your Downloads folder). "Restore" loads such a file.
+- Your data is stored locally here:
+    %APPDATA%\com.aichecker.app\state.json
+  Do not publish this file: it contains your groups and settings.
+- Settings -> Reset data deletes everything.
+
+KNOWN NOTES
+- The installer is not code-signed yet, so Windows SmartScreen may show
+  "Unknown publisher". This is expected for the beta.
+- Notifications use the standard Windows toast system. If they do not
+  appear, check that Windows "Focus assist / Do not disturb" is off and
+  that notifications for AI Checker are allowed in Windows Settings.
+
+
+РУССКИЙ
+======================================================================
+
+ЧТО ЭТО
+AI Checker помогает не забыть, когда лимит нейросети снова станет
+доступен. Программа НЕ входит в ваши аккаунты, НЕ управляет браузерами и
+НЕ определяет лимиты сама. Время восстановления вы указываете вручную,
+а программа показывает обратный отсчёт и присылает уведомление.
+
+БЫСТРЫЙ СТАРТ
+1. Нажмите «+ Новый браузер». «Браузер» — это просто именованная группа,
+   например «Chrome - Работа». Через шестерёнку можно переименовать её,
+   выбрать цвет иконки и добавить нейросети (ChatGPT, Claude, Grok или
+   свои).
+2. Когда у сервиса закончился лимит, нажмите красный крестик рядом с ним.
+3. Выберите на часах, когда он снова будет доступен: сначала часы, потом
+   минуты. Часы открываются на вашем текущем времени. Внешнее кольцо —
+   1-12, внутреннее — 13-00. На шаге минут можно уточнить кнопками
+   −1 / +1 мин. Нажмите «Поставить».
+   Если выбранное время сегодня уже прошло, программа предложит перенести
+   его на завтра.
+4. Зелёная галочка в любой момент отменяет таймер.
+5. Колокольчик включает уведомление Windows для этого сервиса.
+
+ОКНО БЫСТРОЙ ОТМЕТКИ И ГОРЯЧАЯ КЛАВИША (ШОРТКАТ)
+Кнопка «Отметить лимит» открывает быстрое окно: выберите группу
+(браузер) и нейросеть, нажмите +2 ч / +5 ч или задайте время кнопками
++ / − либо кнопкой с часами, при желании добавьте заметку и нажмите
+«Сохранить».
+
+Чтобы открывать это окно из любой программы Windows, назначьте
+горячую клавишу:
+  Настройки -> «Горячая клавиша быстрой отметки» -> Записать -> нажмите
+  нужное сочетание (до трёх клавиш, например Ctrl+Alt+L). Esc отменяет
+  запись. «Сбросить» убирает горячую клавишу.
+Совет: используйте хотя бы один модификатор (Ctrl / Alt / Shift).
+Одиночная клавиша перестанет работать во всех остальных программах.
+Если сочетание занято другой программой, вы увидите сообщение.
+
+ЕЩЁ ВОЗМОЖНОСТИ
+- Звёздочка: избранные группы поднимаются наверх и учитываются в блоке
+  «Общая картина».
+- «Скрыть»: убирает группу из списка (вернуть можно в «Скрытые группы»).
+- «Ближайшие восстановления» показывает три ближайших таймера с
+  включённым колокольчиком.
+- Ctrl+Z отменяет последнее действие на главном экране.
+- Тема: Настройки -> Смена темы (цвета фона, верхнего меню, карточек,
+  кнопок и акцента; можно создать свой цвет).
+- Язык: Настройки -> Language / Язык (English или Русский). Меняется
+  интерфейс, меню трея и уведомления. Названия браузеров и нейросетей
+  остаются такими, как вы их ввели.
+
+ТРЕЙ И ФОНОВАЯ РАБОТА
+- Крестик окна только скрывает программу в системный трей (возле часов).
+  Таймеры продолжают работать, уведомления приходят.
+- Левый клик по значку в трее открывает окно, правый — меню:
+  «Открыть AI Checker» / «Выход».
+- Только «Выход» закрывает программу полностью. Пока она закрыта,
+  уведомлений нет. При следующем запуске завершившиеся таймеры станут
+  «Готово», и вы получите по одному уведомлению на каждый.
+- Настройки -> «Запуск вместе с Windows» запускает программу свёрнутой в
+  трей.
+
+РЕЗЕРВНАЯ КОПИЯ И ДАННЫЕ
+- Настройки -> Резервная копия -> Экспорт сохраняет файл
+  ai-checker-backup.json (Windows обычно кладёт его в «Загрузки»).
+  «Восстановить» загружает такой файл.
+- Данные хранятся локально здесь:
+    %APPDATA%\com.aichecker.app\state.json
+  Не публикуйте этот файл: в нём ваши группы и настройки.
+- Настройки -> Сбросить данные удаляет всё.
+
+ЗАМЕТКИ
+- Установщик пока не подписан сертификатом, поэтому Windows SmartScreen
+  может показать «Неизвестный издатель». Для беты это ожидаемо.
+- Уведомления используют стандартную систему Windows. Если их нет,
+  проверьте, что выключен режим «Не беспокоить / Помощник по фокусировке»
+  и что в параметрах Windows разрешены уведомления для AI Checker.

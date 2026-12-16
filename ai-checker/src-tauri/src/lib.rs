@@ -8,7 +8,7 @@ use std::{
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
-    AppHandle, Emitter, Manager, State, WindowEvent,
+    AppHandle, Emitter, Manager, State, WindowEvent, Wry,
 };
 use tauri_plugin_autostart::{MacosLauncher, ManagerExt};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
@@ -19,6 +19,45 @@ use tauri_plugin_notification::NotificationExt;
 struct Store {
     path: PathBuf,
     data: Mutex<String>,
+}
+
+/// Пункты меню трея хранятся, чтобы менять язык «на лету».
+struct TrayItems {
+    open: MenuItem<Wry>,
+    quit: MenuItem<Wry>,
+}
+
+/// Язык интерфейса: «ru» или «en» (по умолчанию en). Хранится в state.json в поле `lang`.
+fn norm_lang(l: &str) -> &'static str {
+    if l == "ru" {
+        "ru"
+    } else {
+        "en"
+    }
+}
+
+fn tray_labels(lang: &str) -> (&'static str, &'static str) {
+    if norm_lang(lang) == "ru" {
+        ("Открыть AI Checker", "Выход")
+    } else {
+        ("Open AI Checker", "Quit")
+    }
+}
+
+fn notif_title(lang: &str) -> &'static str {
+    if norm_lang(lang) == "ru" {
+        "AI Checker — Готово!"
+    } else {
+        "AI Checker — Ready!"
+    }
+}
+
+fn notif_body(lang: &str, name: &str, browser: &str) -> String {
+    if norm_lang(lang) == "ru" {
+        format!("{} снова доступен ({})", name, browser)
+    } else {
+        format!("{} is available again ({})", name, browser)
+    }
 }
 
 fn now_ms() -> f64 {
@@ -67,6 +106,34 @@ fn set_autostart(app: AppHandle, on: bool) -> Result<(), String> {
     r.map_err(|e| e.to_string())
 }
 
+/// Смена языка: обновляет подписи в меню трея. Тексты уведомлений берутся из state.json.
+#[tauri::command]
+fn set_lang(app: AppHandle, lang: String) -> Result<(), String> {
+    let (open, quit) = tray_labels(&lang);
+    let items = app.state::<TrayItems>();
+    items.open.set_text(open).map_err(|e| e.to_string())?;
+    items.quit.set_text(quit).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+/// Открывает Instructions.txt из папки установки программой по умолчанию.
+#[tauri::command]
+fn open_instructions(app: AppHandle) -> Result<(), String> {
+    let dir = app.path().resource_dir().map_err(|e| e.to_string())?;
+    let file = dir.join("Instructions.txt");
+    if !file.exists() {
+        return Err("Instructions.txt not found".into());
+    }
+    let shown = file.to_string_lossy().trim_start_matches(r"\\?\").to_string();
+    #[cfg(target_os = "windows")]
+    let mut cmd = std::process::Command::new("explorer");
+    #[cfg(target_os = "macos")]
+    let mut cmd = std::process::Command::new("open");
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    let mut cmd = std::process::Command::new("xdg-open");
+    cmd.arg(shown).spawn().map(|_| ()).map_err(|e| e.to_string())
+}
+
 /// Глобальная горячая клавиша. Пустая строка снимает назначение.
 #[tauri::command]
 fn set_hotkey(app: AppHandle, keys: String) -> Result<(), String> {
@@ -91,6 +158,7 @@ fn worker(app: AppHandle) {
         }
         let Ok(mut v) = serde_json::from_str::<Value>(&guard) else { continue };
         let provs = v["providers"].clone();
+        let lang = v["lang"].as_str().unwrap_or("en").to_string();
         let now = now_ms();
         let mut notes: Vec<String> = vec![];
         let mut changed = false;
@@ -114,8 +182,8 @@ fn worker(app: AppHandle) {
                             .as_array()
                             .and_then(|a| a.iter().find(|p| p["id"] == n["prov"]))
                             .and_then(|p| p["name"].as_str())
-                            .unwrap_or("Нейросеть");
-                        notes.push(format!("{} снова доступен ({})", pname, bname));
+                            .unwrap_or(if norm_lang(&lang) == "ru" { "Нейросеть" } else { "AI service" });
+                        notes.push(notif_body(&lang, pname, &bname));
                     }
                 }
             }
@@ -130,7 +198,7 @@ fn worker(app: AppHandle) {
                 let _ = app
                     .notification()
                     .builder()
-                    .title("AI Checker — Готово!")
+                    .title(notif_title(&lang))
                     .body(body)
                     .show();
             }
@@ -163,7 +231,9 @@ pub fn run() {
             save_state,
             get_autostart,
             set_autostart,
-            set_hotkey
+            set_hotkey,
+            set_lang,
+            open_instructions
         ])
         // Крестик скрывает окно в трей, процесс продолжает работать.
         .on_window_event(|window, event| {
@@ -177,10 +247,16 @@ pub fn run() {
             fs::create_dir_all(&dir)?;
             let path = dir.join("state.json");
             let data = fs::read_to_string(&path).unwrap_or_default();
+            let lang = serde_json::from_str::<Value>(&data)
+                .ok()
+                .and_then(|v| v["lang"].as_str().map(|x| x.to_string()))
+                .unwrap_or_default();
             app.manage(Store { path, data: Mutex::new(data) });
 
-            let open = MenuItem::with_id(app, "open", "Открыть AI Checker", true, None::<&str>)?;
-            let quit = MenuItem::with_id(app, "quit", "Выход", true, None::<&str>)?;
+            let (open_t, quit_t) = tray_labels(&lang);
+            let open = MenuItem::with_id(app, "open", open_t, true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", quit_t, true, None::<&str>)?;
+            app.manage(TrayItems { open: open.clone(), quit: quit.clone() });
             let menu = Menu::with_items(app, &[&open, &quit])?;
             TrayIconBuilder::new()
                 .icon(app.default_window_icon().unwrap().clone())
